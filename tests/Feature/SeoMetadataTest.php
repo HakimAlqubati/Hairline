@@ -27,44 +27,44 @@ test('public pages render unique title, description, canonical url, and open gra
 })->with([
     'home' => [
         '/',
-        'هيرلاين | HAIRLINE BEAUTY SALON - صالون نسائي بالرياض',
-        'صالون هيرلاين النسائي الفاخر في الرياض',
+        'صالون هيرلاين للتجميل | صالون نسائي بالرياض - HAIRLINE BEAUTY SALON',
+        'صالون تجميل نسائي بالرياض في حي المصيف',
         'https://hairline.sa/',
     ],
     'services' => [
         '/services',
-        'دليل الخدمات والأسعار | هيرلاين - HAIRLINE',
-        'قائمة خدمات وأسعار صالون هيرلاين بالرياض',
+        'خدمات صالون تجميل نسائي بالرياض والأسعار | هيرلاين للتجميل - HAIRLINE',
+        'قائمة خدمات وأسعار صالون هيرلاين للتجميل بالرياض',
         'https://hairline.sa/services',
     ],
     'booking' => [
         '/booking',
-        'احجزي موعدكِ أونلاين | هيرلاين - HAIRLINE',
-        'احجزي موعدكِ في صالون هيرلاين النسائي بالرياض بسهولة',
+        'حجز موعد صالون نسائي بالرياض أونلاين | هيرلاين للتجميل - HAIRLINE',
+        'احجزي موعدكِ أونلاين في صالون هيرلاين للتجميل بالرياض',
         'https://hairline.sa/booking',
     ],
     'specialists' => [
         '/specialists',
-        'فريق الأخصائيات والخبيرات | هيرلاين - HAIRLINE',
-        'فريق خبيرات التجميل والشعر والأظافر',
+        'فريق الأخصائيات في صالون هيرلاين للتجميل بالرياض | HAIRLINE',
+        'فريق خبيرات التجميل والشعر والأظافر والبشرة المعتمدات',
         'https://hairline.sa/specialists',
     ],
     'about' => [
         '/about',
-        'عن صالون هيرلاين | هيرلاين - HAIRLINE',
-        'قصة صالون هيرلاين النسائي بالرياض منذ 2020',
+        'عن صالون هيرلاين للتجميل - صالون نسائي بالرياض | HAIRLINE',
+        'قصة صالون هيرلاين للتجميل بالرياض منذ 2020',
         'https://hairline.sa/about',
     ],
     'contact' => [
         '/contact',
-        'تواصلي معنا والموقع | هيرلاين - HAIRLINE',
-        'تواصلي مع صالون هيرلاين النسائي بالرياض عبر الهاتف أو الواتساب',
+        'تواصلي مع صالون هيرلاين بالرياض والموقع | HAIRLINE',
+        'تواصلي مع صالون هيرلاين للتجميل بالرياض',
         'https://hairline.sa/contact',
     ],
     'privacy' => [
         '/privacy',
-        'سياسة الخصوصية وسرية البيانات | هيرلاين - HAIRLINE',
-        'سياسة الخصوصية وسرية البيانات في صالون هيرلاين',
+        'سياسة الخصوصية وسرية البيانات | هيرلاين للتجميل - HAIRLINE',
+        'سياسة الخصوصية وسرية البيانات في صالون هيرلاين النسائي بالرياض',
         'https://hairline.sa/privacy',
     ],
 ]);
@@ -87,7 +87,19 @@ test('account routes emit noindex nofollow robots directive', function (string $
         ->assertSee('<link rel="canonical" href="https://hairline.sa/profile">', false);
 })->with(['/profile', '/my-bookings', '/bookings']);
 
-test('home page renders valid BeautySalon JSON-LD schema and escapes embedded tag characters', function (): void {
+test('home page renders crawlable internal links for all public routes', function (): void {
+    $response = $this->get('/');
+
+    $response->assertOk()
+        ->assertSee('href="'.route('services').'"', false)
+        ->assertSee('href="'.route('booking').'"', false)
+        ->assertSee('href="'.route('specialists').'"', false)
+        ->assertSee('href="'.route('about').'"', false)
+        ->assertSee('href="'.route('contact').'"', false)
+        ->assertSee('href="'.route('privacy').'"', false);
+});
+
+test('home page renders valid BeautySalon JSON-LD schema with local keywords and escapes embedded tag characters', function (): void {
     Setting::setSetting('description_line1', 'صالون </script> فاخر');
     HairlineCacheService::clearSalonInfo();
 
@@ -109,6 +121,9 @@ test('home page renders valid BeautySalon JSON-LD schema and escapes embedded ta
         ->and($schema['url'])->toBe('https://hairline.sa/')
         ->and($schema['logo'])->toBe('https://hairline.sa/images/logo.png')
         ->and($schema['telephone'])->toBe('+966548857705')
+        ->and($schema['alternateName'])->toContain('هيرلاين للتجميل', 'صالون نسائي بالرياض', 'صالون تجميل نسائي بالرياض')
+        ->and($schema['areaServed'][0]['name'])->toBe('الرياض')
+        ->and($schema['knowsAbout'])->toContain('صالون تجميل نسائي', 'معالجات الشعر والبروتين')
         ->and($schema['address']['addressCountry'])->toBe('SA')
         ->and($schema['address']['addressLocality'])->toBe('الرياض')
         ->and($schema['openingHoursSpecification'][0]['dayOfWeek'])->not->toContain('Sunday')

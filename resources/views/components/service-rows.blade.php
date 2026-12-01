@@ -2,8 +2,9 @@
     
     <!-- Row 1: جميع الخدمات (زيارة فورية) -->
     <div class="home-card-enter-right w-full">
-        <button onclick="switchTab('services')" 
-                class="w-full relative overflow-hidden bg-white rounded-2xl py-3 px-4 sm:py-3.5 sm:px-5 shadow-card border border-gold-soft/50 hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 active:scale-[0.985] cursor-pointer text-center group">
+        <a href="{{ route('services') }}"
+                onclick="event.preventDefault(); switchTab('services')"
+                class="block w-full relative overflow-hidden bg-white rounded-2xl py-3 px-4 sm:py-3.5 sm:px-5 shadow-card border border-gold-soft/50 hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 active:scale-[0.985] cursor-pointer text-center group">
             <!-- Top subtle accent shimmer line -->
             <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent group-hover:via-primary transition-all duration-300"></div>
 
@@ -20,13 +21,14 @@
                     <span class="text-xs transition-transform duration-300 group-hover:-translate-x-1">‹</span>
                 </p>
             </div>
-        </button>
+        </a>
     </div>
 
     <!-- Row 2: الخدمات المتاحة للحجز -->
     <div class="home-card-enter-left w-full">
-        <button onclick="openBookingFlow()" 
-                class="w-full relative overflow-hidden bg-white rounded-2xl py-3 px-4 sm:py-3.5 sm:px-5 shadow-card border border-gold-soft/50 hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 active:scale-[0.985] cursor-pointer text-center group">
+        <a href="{{ route('booking') }}"
+                onclick="event.preventDefault(); openBookingFlow()"
+                class="block w-full relative overflow-hidden bg-white rounded-2xl py-3 px-4 sm:py-3.5 sm:px-5 shadow-card border border-gold-soft/50 hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 active:scale-[0.985] cursor-pointer text-center group">
             <!-- Top subtle accent shimmer line -->
             <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent group-hover:via-primary transition-all duration-300"></div>
 
@@ -42,7 +44,7 @@
                     <span class="text-xs transition-transform duration-300 group-hover:-translate-x-1">‹</span>
                 </p>
             </div>
-        </button>
+        </a>
     </div>
 
 </section>

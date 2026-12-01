@@ -56,16 +56,18 @@
         <!-- Sidebar Navigation Items (White Background with Crisp Black Texts) -->
         <div class="p-4 space-y-2.5 mt-2 flex-1 bg-white">
             <!-- Item 1: عن هيرلاين (Mobile Only) -->
-            <button onclick="openSidebarSection('about')" 
+            <a href="{{ route('about') }}"
+                    onclick="event.preventDefault(); openSidebarSection('about')"
                     class="drawer-item drawer-item-1 md:hidden w-full p-3.5 rounded-2xl bg-white hover:bg-[#FAF8F5] border border-gray-200/80 hover:border-primary/50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md flex items-center justify-between transition-all group text-right cursor-pointer active:scale-[0.98]">
                 <div class="min-w-0">
                     <span class="block text-sm font-normal text-black group-hover:text-primary transition-colors truncate">عن هيرلاين</span>
                 </div>
                 <span class="w-7 h-7 rounded-full bg-gray-50 group-hover:bg-primary/10 border border-gray-200 group-hover:border-primary/30 flex items-center justify-center text-black group-hover:text-primary text-base font-bold shadow-xs transition-all group-hover:-translate-x-1 shrink-0">‹</span>
-            </button>
+            </a>
 
             <!-- Item 2: دليل الخدمات (Mobile & Desktop) -->
-            <button onclick="openSidebarSection('services')" 
+            <a href="{{ route('services') }}"
+                    onclick="event.preventDefault(); openSidebarSection('services')"
                     class="drawer-item drawer-item-2 w-full p-3.5 rounded-2xl bg-white hover:bg-[#FAF8F5] border border-gray-200/80 hover:border-primary/50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md flex items-center justify-between transition-all group text-right cursor-pointer active:scale-[0.98]">
                 <div class="min-w-0">
                     <span class="block text-sm font-normal text-black group-hover:text-primary transition-colors truncate">
@@ -74,28 +76,31 @@
                     </span>
                 </div>
                 <span class="w-7 h-7 rounded-full bg-gray-50 group-hover:bg-primary/10 border border-gray-200 group-hover:border-primary/30 flex items-center justify-center text-black group-hover:text-primary text-base font-bold shadow-xs transition-all group-hover:-translate-x-1 shrink-0">‹</span>
-            </button>
+            </a>
 
             <!-- Item 3: الخدمات المتاحة للحجز (Mobile & Desktop) -->
-            <button onclick="openSidebarSection('booking')" 
+            <a href="{{ route('booking') }}"
+                    onclick="event.preventDefault(); openSidebarSection('booking')"
                     class="drawer-item drawer-item-3 w-full p-3.5 rounded-2xl bg-white hover:bg-[#FAF8F5] border border-gray-200/80 hover:border-primary/50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md flex items-center justify-between transition-all group text-right cursor-pointer active:scale-[0.98]">
                 <div class="min-w-0">
                     <span class="block text-sm font-normal text-black group-hover:text-primary transition-colors truncate">الخدمات المتاحة للحجز</span>
                 </div>
                 <span class="w-7 h-7 rounded-full bg-gray-50 group-hover:bg-primary/10 border border-gray-200 group-hover:border-primary/30 flex items-center justify-center text-black group-hover:text-primary text-base font-bold shadow-xs transition-all group-hover:-translate-x-1 shrink-0">‹</span>
-            </button>
+            </a>
 
             <!-- Item 4: الاخصائيات (Mobile & Desktop) -->
-            <button onclick="openSidebarSection('specialists')" 
+            <a href="{{ route('specialists') }}"
+                    onclick="event.preventDefault(); openSidebarSection('specialists')"
                     class="drawer-item drawer-item-4 w-full p-3.5 rounded-2xl bg-white hover:bg-[#FAF8F5] border border-gray-200/80 hover:border-primary/50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md flex items-center justify-between transition-all group text-right cursor-pointer active:scale-[0.98]">
                 <div class="min-w-0">
                     <span class="block text-sm font-normal text-black group-hover:text-primary transition-colors truncate">الاخصائيات</span>
                 </div>
                 <span class="w-7 h-7 rounded-full bg-gray-50 group-hover:bg-primary/10 border border-gray-200 group-hover:border-primary/30 flex items-center justify-center text-black group-hover:text-primary text-base font-bold shadow-xs transition-all group-hover:-translate-x-1 shrink-0">‹</span>
-            </button>
+            </a>
 
             <!-- Item 5: للتواصل (Mobile & Desktop) -->
-            <button onclick="openSidebarSection('contact')" 
+            <a href="{{ route('contact') }}"
+                    onclick="event.preventDefault(); openSidebarSection('contact')"
                     class="drawer-item drawer-item-5 w-full p-3.5 rounded-2xl bg-white hover:bg-[#FAF8F5] border border-gray-200/80 hover:border-primary/50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md flex items-center justify-between transition-all group text-right cursor-pointer active:scale-[0.98]">
                 <div class="min-w-0">
                     <span class="block text-sm font-normal text-black group-hover:text-primary transition-colors truncate">
@@ -104,16 +109,17 @@
                     </span>
                 </div>
                 <span class="w-7 h-7 rounded-full bg-gray-50 group-hover:bg-primary/10 border border-gray-200 group-hover:border-primary/30 flex items-center justify-center text-black group-hover:text-primary text-base font-bold shadow-xs transition-all group-hover:-translate-x-1 shrink-0">‹</span>
-            </button>
+            </a>
 
             <!-- Item 6: سياسة الخصوصية (Mobile & Desktop) -->
-            <button onclick="openSidebarSection('privacy')" 
+            <a href="{{ route('privacy') }}"
+                    onclick="event.preventDefault(); openSidebarSection('privacy')"
                     class="drawer-item drawer-item-6 w-full p-3.5 rounded-2xl bg-white hover:bg-[#FAF8F5] border border-gray-200/80 hover:border-primary/50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-md flex items-center justify-between transition-all group text-right cursor-pointer active:scale-[0.98]">
                 <div class="min-w-0">
                     <span class="block text-sm font-normal text-black group-hover:text-primary transition-colors truncate">سياسة الخصوصية</span>
                 </div>
                 <span class="w-7 h-7 rounded-full bg-gray-50 group-hover:bg-primary/10 border border-gray-200 group-hover:border-primary/30 flex items-center justify-center text-black group-hover:text-primary text-base font-bold shadow-xs transition-all group-hover:-translate-x-1 shrink-0">‹</span>
-            </button>
+            </a>
         </div>
     </div>
 

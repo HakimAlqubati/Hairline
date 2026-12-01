@@ -8,7 +8,7 @@
         <!-- Dynamic Slide Image -->
         <img id="heroSlideImg" 
              src="{{ asset($heroSlides[0]['img'] ?? 'images/salon/reception-desk.jpg') }}" 
-             alt="هيرلاين بيوتي لاونج - أناقتك تتجدد"
+             alt="صالون هيرلاين للتجميل - صالون تجميل نسائي بالرياض حي المصيف"
              onerror="this.src='{{ $heroSlides[0]['fallback'] ?? 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80' }}'"
              class="w-full h-full object-cover object-center transition-all duration-700 transform scale-100">
 

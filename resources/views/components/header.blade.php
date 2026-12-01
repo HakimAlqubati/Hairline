@@ -145,11 +145,13 @@
 
                 <div class="max-w-7xl mx-auto px-3.5 sm:px-6 md:px-14 lg:px-20 relative flex items-center justify-between gap-2 sm:gap-4 w-full">
                     <!-- Right Side: Official Salon Logo + Name & Subtitle -->
-                    <div class="flex items-center gap-2.5 sm:gap-3.5 cursor-pointer min-w-0" onclick="switchTab('home')">
+                    <a href="{{ route('home') }}"
+                       class="flex items-center gap-2.5 sm:gap-3.5 cursor-pointer min-w-0"
+                       onclick="event.preventDefault(); switchTab('home')">
                         <!-- Cutout White Vector Logo (Emblem Only, Transparent, No Text) -->
                         <div class="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 shrink-0 flex items-center justify-center text-white transition-transform hover:scale-105 drop-shadow-xs">
                             <img src="{{ asset('images/logo-white.svg') }}"
-                                 alt="{{ $salonIdentity['name_ar'] ?? 'هيرلاين' }}"
+                                 alt="شعار صالون {{ $salonIdentity['name_ar'] ?? 'هيرلاين' }} للتجميل"
                                  class="w-full h-full object-contain"
                                  loading="eager">
                         </div>
@@ -169,37 +171,37 @@
                                 {{ $salonIdentity['tagline_en'] ?? 'BEAUTY SALON' }}
                             </span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Middle: Desktop Navigation Bar (Visible on md: and above) -->
                     <nav aria-label="شريط التنقل العلوي" class="hidden md:flex items-center gap-1 lg:gap-3 bg-black/10 px-3 py-1.5 rounded-full border border-white/15 backdrop-blur-xs">
                         <!-- 1. الرئيسية -->
-                        <button onclick="switchTab('home')" id="desktop-nav-home" 
+                        <a href="{{ route('home') }}" onclick="event.preventDefault(); switchTab('home')" id="desktop-nav-home"
                                 class="desktop-nav-item px-4 py-1.5 rounded-full text-xs lg:text-sm font-black text-white hover:bg-white/20 transition-all flex flex-col items-center relative cursor-pointer">
                             <span>الرئيسية</span>
                             <span class="desktop-nav-indicator w-5 h-0.5 rounded-full bg-gold-light mt-0.5 transition-all duration-300"></span>
-                        </button>
+                        </a>
 
                         <!-- 2. عن هيرلاين -->
-                        <button onclick="switchTab('about')" id="desktop-nav-about" 
+                        <a href="{{ route('about') }}" onclick="event.preventDefault(); switchTab('about')" id="desktop-nav-about"
                                 class="desktop-nav-item px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-white/75 hover:text-white hover:bg-white/20 transition-all flex flex-col items-center relative cursor-pointer">
                             <span>عن هيرلاين</span>
                             <span class="desktop-nav-indicator w-5 h-0.5 rounded-full bg-gold-light mt-0.5 opacity-0 scale-x-0 transition-all duration-300"></span>
-                        </button>
+                        </a>
 
                         <!-- 3. دليل الخدمات -->
-                        <button onclick="switchTab('services')" id="desktop-nav-services" 
+                        <a href="{{ route('services') }}" onclick="event.preventDefault(); switchTab('services')" id="desktop-nav-services"
                                 class="desktop-nav-item px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-white/75 hover:text-white hover:bg-white/20 transition-all flex flex-col items-center relative cursor-pointer">
                             <span>دليل الخدمات</span>
                             <span class="desktop-nav-indicator w-5 h-0.5 rounded-full bg-gold-light mt-0.5 opacity-0 scale-x-0 transition-all duration-300"></span>
-                        </button>
+                        </a>
 
                         <!-- 4. الاخصائيات -->
-                        <button onclick="switchTab('specialists')" id="desktop-nav-specialists" 
+                        <a href="{{ route('specialists') }}" onclick="event.preventDefault(); switchTab('specialists')" id="desktop-nav-specialists"
                                 class="desktop-nav-item px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-white/75 hover:text-white hover:bg-white/20 transition-all flex flex-col items-center relative cursor-pointer">
                             <span>الاخصائيات</span>
                             <span class="desktop-nav-indicator w-5 h-0.5 rounded-full bg-gold-light mt-0.5 opacity-0 scale-x-0 transition-all duration-300"></span>
-                        </button>
+                        </a>
 
                         <!-- 5. حسابي / حجوزاتي -->
                         <button onclick="switchTab('account')" id="desktop-nav-account" 

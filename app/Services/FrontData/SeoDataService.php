@@ -95,43 +95,43 @@ class SeoDataService
      */
     private function resolvePagesMetadata(string $nameAr, string $nameEn, string $taglineEn): array
     {
-        $brandShort = "{$nameAr} - {$nameEn}";
+        $brandShort = "{$nameAr} للتجميل - {$nameEn}";
 
         return [
             'home' => [
                 'path' => '/',
-                'title' => "{$nameAr} | {$nameEn} {$taglineEn} - صالون نسائي بالرياض",
-                'description' => 'صالون هيرلاين النسائي الفاخر في الرياض (حي المصيف) للعناية بالشعر والمعالجات، الأظافر، البشرة والمكياج بأيدي خبيرات محترفات وأرقى المنتجات العالمية.',
+                'title' => "صالون {$nameAr} للتجميل | صالون نسائي بالرياض - {$nameEn} {$taglineEn}",
+                'description' => 'صالون هيرلاين للتجميل (HAIRLINE) صالون تجميل نسائي بالرياض في حي المصيف، وجهتكِ للعناية بالشعر والمعالجات، البروتين، الصبغات، الأظافر، البشرة والمكياج بأيدي خبيرات.',
                 'robots' => 'index, follow, max-image-preview:large',
             ],
             'services' => [
                 'path' => '/services',
-                'title' => "دليل الخدمات والأسعار | {$brandShort}",
-                'description' => 'استعرضي قائمة خدمات وأسعار صالون هيرلاين بالرياض: قص وصبغ الشعر، معالجات البروتين والكيراتين، الاستشوار، المناكير والباديكير، العناية بالبشرة والمكياج.',
+                'title' => "خدمات صالون تجميل نسائي بالرياض والأسعار | {$brandShort}",
+                'description' => 'استعرضي قائمة خدمات وأسعار صالون هيرلاين للتجميل بالرياض: قص وصبغ الشعر، معالجات البروتين والكيراتين، الاستشوار، المناكير والباديكير، العناية بالبشرة والمكياج.',
                 'robots' => 'index, follow, max-image-preview:large',
             ],
             'booking' => [
                 'path' => '/booking',
-                'title' => "احجزي موعدكِ أونلاين | {$brandShort}",
-                'description' => 'احجزي موعدكِ في صالون هيرلاين النسائي بالرياض بسهولة واختاري الخدمة والأخصائية والوقت المناسب مع تأكيد فوري للحجز.',
+                'title' => "حجز موعد صالون نسائي بالرياض أونلاين | {$brandShort}",
+                'description' => 'احجزي موعدكِ أونلاين في صالون هيرلاين للتجميل بالرياض، صالون نسائي متكامل يتيح لكِ اختيار الخدمة والأخصائية والوقت المناسب مع تأكيد فوري.',
                 'robots' => 'index, follow, max-image-preview:large',
             ],
             'specialists' => [
                 'path' => '/specialists',
-                'title' => "فريق الأخصائيات والخبيرات | {$brandShort}",
-                'description' => 'تعرّفي على فريق خبيرات التجميل والشعر والأظافر المعتمدات في صالون هيرلاين النسائي بالرياض وتخصصات كل أخصائية.',
+                'title' => "فريق الأخصائيات في صالون {$nameAr} للتجميل بالرياض | {$nameEn}",
+                'description' => 'تعرّفي على فريق خبيرات التجميل والشعر والأظافر والبشرة المعتمدات في صالون هيرلاين النسائي بالرياض وتخصصات كل أخصائية.',
                 'robots' => 'index, follow, max-image-preview:large',
             ],
             'about' => [
                 'path' => '/about',
-                'title' => "عن صالون هيرلاين | {$brandShort}",
-                'description' => 'تعرفي على قصة صالون هيرلاين النسائي بالرياض منذ 2020، رؤيتنا في العناية بجمال المرأة، أوقات العمل الرسمية، وموقعنا في حي المصيف مخرج 5.',
+                'title' => "عن صالون {$nameAr} للتجميل - صالون نسائي بالرياض | {$nameEn}",
+                'description' => 'تعرفي على قصة صالون هيرلاين للتجميل بالرياض منذ 2020، صالون تجميل نسائي في حي المصيف مخرج 5، أوقات العمل الرسمية ورؤيتنا في العناية بجمال المرأة.',
                 'robots' => 'index, follow, max-image-preview:large',
             ],
             'contact' => [
                 'path' => '/contact',
-                'title' => "تواصلي معنا والموقع | {$brandShort}",
-                'description' => 'تواصلي مع صالون هيرلاين النسائي بالرياض عبر الهاتف أو الواتساب، واطلعي على موقع الصالون في حي المصيف مخرج 5 على خرائط جوجل وساعات العمل.',
+                'title' => "تواصلي مع صالون {$nameAr} بالرياض والموقع | {$nameEn}",
+                'description' => 'تواصلي مع صالون هيرلاين للتجميل بالرياض (حي المصيف مخرج 5) عبر الهاتف أو الواتساب، واطلعي على موقع الصالون النسائي على خرائط جوجل وساعات العمل.',
                 'robots' => 'index, follow, max-image-preview:large',
             ],
             'privacy' => [
@@ -142,7 +142,7 @@ class SeoDataService
             ],
             'account' => [
                 'path' => '/profile',
-                'title' => "حسابي وحجوزاتي | {$brandShort}",
+                'title' => "حسابي وحجوزاتي | {$nameAr} - {$nameEn}",
                 'description' => 'إدارة حسابكِ الشخصي ومتابعة حجوزاتكِ المؤكدة في صالون هيرلاين النسائي بالرياض.',
                 'robots' => 'noindex, nofollow',
             ],
@@ -188,22 +188,46 @@ class SeoDataService
             $contactLinks['snapchat'] ?? null,
         ], static fn (mixed $url): bool => is_string($url) && trim($url) !== ''));
 
+        $city = (string) ($location['city'] ?? 'الرياض');
+        $district = (string) ($location['district'] ?? 'حي المصيف');
+
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => 'BeautySalon',
             '@id' => "{$baseUrl}/#beauty-salon",
             'name' => "{$nameAr} | {$nameEn} {$taglineEn}",
-            'alternateName' => array_values(array_unique([$nameAr, $nameEn, $taglineAr])),
+            'alternateName' => array_values(array_unique([
+                $nameAr,
+                $nameEn,
+                $taglineAr,
+                "{$nameAr} للتجميل",
+                "صالون {$nameAr} للتجميل",
+                "صالون نسائي ب{$city}",
+                "صالون تجميل نسائي ب{$city}",
+            ])),
             'description' => $brandDescription,
             'url' => "{$baseUrl}/",
             'logo' => $logoUrl,
             'image' => $imageUrl,
             'priceRange' => '$$',
+            'areaServed' => [
+                ['@type' => 'City', 'name' => $city],
+                ['@type' => 'Place', 'name' => "{$district}، {$city}"],
+            ],
+            'knowsAbout' => [
+                'صالون تجميل نسائي',
+                'قص وصبغ الشعر',
+                'معالجات الشعر والبروتين',
+                'الاستشوار والتساريح',
+                'المناكير والباديكير',
+                'العناية بالبشرة والرموش',
+                'المكياج',
+            ],
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => (string) ($location['full_address_ar'] ?? 'الرياض - حي المصيف، مخرج 5، شارع زهير بن أبي سلمى'),
-                'addressLocality' => (string) ($location['city'] ?? 'الرياض'),
-                'addressRegion' => (string) ($location['city'] ?? 'الرياض'),
+                'addressLocality' => $city,
+                'addressRegion' => $city,
                 'postalCode' => '12468',
                 'addressCountry' => 'SA',
             ],
