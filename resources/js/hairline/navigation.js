@@ -186,6 +186,11 @@ export function switchTab(tabName) {
         updateUrl('/privacy');
     }
 
+    const nextTitle = window.__HAIRLINE_DATA__?.seoTitles?.[tabName];
+    if (nextTitle) {
+        document.title = nextTitle;
+    }
+
     syncDesktopFab();
     document.body.classList.toggle('booking-immersive-mode', tabName === 'booking');
     if (tabName !== 'booking') {

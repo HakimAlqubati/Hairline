@@ -1,10 +1,41 @@
+@php
+    $seo ??= app(\App\Services\FrontData\SeoDataService::class)->buildMetadata(
+        $initialView ?? 'home',
+        $salonIdentity ?? [],
+        $location ?? [],
+        $contactLinks ?? [],
+        $workingHours ?? [],
+    );
+@endphp
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $salonIdentity['name_ar'] ?? 'هيرلاين' }} | {{ $salonIdentity['name_en'] ?? 'HAIRLINE' }} {{ $salonIdentity['tagline_en'] ?? 'BEAUTY SALON' }}</title>
+    <title>{{ $seo['title'] }}</title>
+    <meta name="description" content="{{ $seo['description'] }}">
+    <meta name="robots" content="{{ $seo['robots'] }}">
+    <link rel="canonical" href="{{ $seo['canonical_url'] }}">
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:type" content="{{ $seo['og_type'] }}">
+    <meta property="og:locale" content="{{ $seo['locale'] }}">
+    <meta property="og:site_name" content="{{ $seo['site_name'] }}">
+    <meta property="og:title" content="{{ $seo['title'] }}">
+    <meta property="og:description" content="{{ $seo['description'] }}">
+    <meta property="og:url" content="{{ $seo['canonical_url'] }}">
+    <meta property="og:image" content="{{ $seo['og_image'] }}">
+    <meta property="og:image:alt" content="{{ $seo['og_image_alt'] }}">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="{{ $seo['twitter_card'] }}">
+    <meta name="twitter:title" content="{{ $seo['title'] }}">
+    <meta name="twitter:description" content="{{ $seo['description'] }}">
+    <meta name="twitter:image" content="{{ $seo['og_image'] }}">
+
+    <!-- Structured Data (BeautySalon JSON-LD) -->
+    <script type="application/ld+json">{!! json_encode($seo['schema'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
@@ -37,6 +68,7 @@
             googleClientId: {!! json_encode(config('services.google.client_id')) !!},
             csrfToken: "{{ csrf_token() }}",
             initialView: "{{ $initialView ?? 'home' }}",
+            seoTitles: {!! json_encode($seo['titles_by_view'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!},
             heroSlides: {!! json_encode($heroSlides, JSON_UNESCAPED_UNICODE) !!},
             walkInServices: {!! json_encode($walkInServices, JSON_UNESCAPED_UNICODE) !!},
             specialists: {!! json_encode($specialistsData, JSON_UNESCAPED_UNICODE) !!},

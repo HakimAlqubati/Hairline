@@ -11,6 +11,7 @@ use App\Services\FrontData\AboutUsDataService;
 use App\Services\FrontData\CatalogDataService;
 use App\Services\FrontData\CatalogMenuDataService;
 use App\Services\FrontData\SalonInfoDataService;
+use App\Services\FrontData\SeoDataService;
 use App\Services\FrontData\SpecialistsDataService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -25,7 +26,8 @@ class HairlineController extends Controller
         private readonly SpecialistsDataService $specialists,
         private readonly CatalogMenuDataService $catalogMenu,
         private readonly AboutUsDataService $aboutUs,
-        private readonly SpecialistAvailabilityService $availabilityService
+        private readonly SpecialistAvailabilityService $availabilityService,
+        private readonly SeoDataService $seoData,
     ) {}
 
     public function show(string $initialView = 'home'): View
@@ -108,16 +110,20 @@ class HairlineController extends Controller
         }
 
         $menuPages = $this->catalogMenu->getMenuPages();
+        $contactLinks = $this->salonInfo->getContactLinks();
+        $workingHours = $this->salonInfo->getWorkingHours();
+        $location = $this->salonInfo->getLocation();
 
         return view('hairline', [
             'initialView' => $initialView,
+            'seo' => $this->seoData->buildMetadata($initialView, $identity, $location, $contactLinks, $workingHours),
             'salonIdentity' => $identity,
             'heroSlides' => $identity['hero_slides'],
             'stats' => $identity['stats'],
             'aboutUs' => $this->aboutUs->getAboutUsContent(),
-            'contactLinks' => $this->salonInfo->getContactLinks(),
-            'workingHours' => $this->salonInfo->getWorkingHours(),
-            'location' => $this->salonInfo->getLocation(),
+            'contactLinks' => $contactLinks,
+            'workingHours' => $workingHours,
+            'location' => $location,
             'walkInServices' => $this->catalog->getWalkInServicesGrouped(),
             'bookableCategories' => $this->catalog->getBookableCategoriesWithSpecialists(),
             'specialistsData' => $this->specialists->getAllSpecialists(),
