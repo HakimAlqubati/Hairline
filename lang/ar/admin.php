@@ -97,6 +97,11 @@ return [
         'security' => 'بيانات الدخول والأمان',
     ],
 
+    'steps' => [
+        'booking_details' => 'بيانات الحجز',
+        'booking_items' => 'بنود الخدمات بالحجز',
+    ],
+
     'fields' => [
         // Common
         'id' => 'المعرف',
@@ -175,11 +180,13 @@ return [
         // Bookings
         'booking_number' => 'رقم الحجز',
         'customer' => 'العميلة',
+        'customer_type' => 'نوع العميلة',
+        'guests_count' => 'عدد الأشخاص',
         'customer_address' => 'عنوان الخدمة المنزلية',
         'booking_type' => 'نوع الحجز',
         'booking_date' => 'تاريخ الموعد',
-        'overall_start_time' => 'وقت البدء العام',
-        'overall_end_time' => 'وقت الانتهاء العام',
+        'overall_start_time' => 'وقت البدء',
+        'overall_end_time' => 'وقت الانتهاء',
         'status' => 'حالة الحجز',
         'subtotal_amount' => 'المجموع الفرعي',
         'discount_amount' => 'قيمة الخصم',
@@ -189,6 +196,7 @@ return [
         'deposit_paid' => 'العربون المدفوع',
         'payment_status' => 'حالة الدفع',
         'admin_notes' => 'ملاحظات الإدارة',
+        'customer_notes' => 'ملاحظات العميلة',
 
         // Booking Items
         'service' => 'الخدمة',
@@ -275,6 +283,8 @@ return [
     ],
 
     'options' => [
+        'customer_type_guest' => 'زائرة',
+        'customer_type_registered' => 'عميلة مسجلة',
         'booking_type_salon' => 'داخل الصالون',
         'booking_type_home' => 'خدمة منزلية',
         'payment_type_deposit' => 'عربون مبدئي',
@@ -311,6 +321,7 @@ return [
         'save' => 'حفظ البيانات',
         'cancel' => 'إلغاء',
         'confirm' => 'تأكيد',
+        'add_booking_item' => 'إضافة بند خدمة',
     ],
 
     'charts' => [
@@ -339,6 +350,10 @@ return [
         'price_display_override' => 'نص مخصص يظهر في بطاقة الخدمة بدلاً من السعر الرقمي المباشر، مثل: "يبدأ من 150 ر.س"',
         'phone_format' => 'يرجى كتابة رقم الهاتف بصيغة دولية مثل: 9665xxxxxxxx',
         'slug_auto' => 'يتم توليده تلقائياً من الاسم للاستخدام في روابط المتصفح',
+    ],
+
+    'placeholders' => [
+        'customer_notes' => 'ملاحظات أو متطلبات خاصة بالعميلة...',
     ],
 
     'auth' => [

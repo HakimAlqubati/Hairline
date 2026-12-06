@@ -8,7 +8,6 @@ use App\Filament\Resources\Bookings\Pages\CreateBooking;
 use App\Filament\Resources\Bookings\Pages\EditBooking;
 use App\Filament\Resources\Bookings\Pages\ListBookings;
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
-use App\Filament\Resources\Bookings\RelationManagers\BookingItemsRelationManager;
 use App\Filament\Resources\Bookings\Schemas\BookingForm;
 use App\Filament\Resources\Bookings\Tables\BookingTable;
 use App\Models\Booking;
@@ -64,9 +63,7 @@ class BookingResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            BookingItemsRelationManager::class,
-        ];
+        return [];
     }
 
     public static function getPages(): array

@@ -97,6 +97,11 @@ return [
         'security' => 'Authentication & Security',
     ],
 
+    'steps' => [
+        'booking_details' => 'Booking Details',
+        'booking_items' => 'Booking Service Items',
+    ],
+
     'fields' => [
         // Common
         'id' => 'ID',
@@ -175,11 +180,13 @@ return [
         // Bookings
         'booking_number' => 'Booking #',
         'customer' => 'Customer',
+        'customer_type' => 'Customer Type',
+        'guests_count' => 'Number of Guests',
         'customer_address' => 'Customer Address',
         'booking_type' => 'Booking Type',
         'booking_date' => 'Booking Date',
-        'overall_start_time' => 'Overall Start Time',
-        'overall_end_time' => 'Overall End Time',
+        'overall_start_time' => 'Start Time',
+        'overall_end_time' => 'End Time',
         'status' => 'Booking Status',
         'subtotal_amount' => 'Subtotal',
         'discount_amount' => 'Discount Amount',
@@ -189,6 +196,7 @@ return [
         'deposit_paid' => 'Deposit Paid',
         'payment_status' => 'Payment Status',
         'admin_notes' => 'Admin Notes',
+        'customer_notes' => 'Customer Notes',
 
         // Booking Items
         'service' => 'Service',
@@ -275,6 +283,8 @@ return [
     ],
 
     'options' => [
+        'customer_type_guest' => 'Guest',
+        'customer_type_registered' => 'Registered Customer',
         'booking_type_salon' => 'In-Salon Service',
         'booking_type_home' => 'Home Service',
         'payment_type_deposit' => 'Deposit Payment',
@@ -311,6 +321,7 @@ return [
         'save' => 'Save Changes',
         'cancel' => 'Cancel',
         'confirm' => 'Confirm',
+        'add_booking_item' => 'Add Service Item',
     ],
 
     'charts' => [
@@ -339,6 +350,10 @@ return [
         'price_display_override' => 'Custom label displayed on the service card instead of the numerical price, e.g.: "Starts from SAR 150"',
         'phone_format' => 'Please enter phone in international format, e.g.: 9665xxxxxxxx',
         'slug_auto' => 'Automatically generated from the name for friendly URLs',
+    ],
+
+    'placeholders' => [
+        'customer_notes' => 'Customer notes or special requests...',
     ],
 
     'auth' => [
