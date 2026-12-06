@@ -17,6 +17,12 @@ class BookingTable
     {
         return $table
             ->columns([
+                TextColumn::make('id')
+                    ->label(__('admin.fields.id'))
+                    ->searchable()
+                    ->sortable()
+                    ->copyable()
+                    ->weight('bold'),
                 TextColumn::make('booking_number')
                     ->label(__('admin.fields.booking_number'))
                     ->searchable()
@@ -90,7 +96,7 @@ class BookingTable
                         default => 'gray',
                     }),
             ])
-            ->defaultSort('booking_date', 'desc')
+            ->defaultSort('id', 'desc')
             ->filters([
                 SelectFilter::make('status')
                     ->label(__('admin.fields.status'))

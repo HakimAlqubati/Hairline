@@ -18,6 +18,7 @@ class SiteVisitResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-eye';
 
+    protected static bool $shouldRegisterNavigation = false;
     protected static ?int $navigationSort = 2;
 
     public static function getNavigationGroup(): ?string

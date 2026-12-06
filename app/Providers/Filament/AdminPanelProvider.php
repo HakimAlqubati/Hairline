@@ -39,28 +39,29 @@ class AdminPanelProvider extends PanelProvider
                 'gray' => Color::Zinc,
             ])
             ->font('Tajawal')
-            ->brandName(fn (): string => __('admin.brand.name'))
+            ->brandName(fn(): string => __('admin.brand.name'))
             ->navigationGroups([
                 NavigationGroup::make()
-                    ->label(fn (): string => __('admin.nav.website_content'))
+                    ->label(fn(): string => __('admin.nav.website_content'))
                     ->collapsed(false),
                 NavigationGroup::make()
-                    ->label(fn (): string => __('admin.nav.services_catalog'))
-                    ->collapsed(false),
-                NavigationGroup::make()
-                    ->label(fn (): string => __('admin.nav.specialists_team'))
+                    ->label(fn(): string => __('admin.nav.bookings'))
                     ->collapsed(false),
 
                 NavigationGroup::make()
-                    ->label(fn (): string => __('admin.nav.bookings'))
+                    ->label(fn(): string => __('admin.nav.services_catalog'))
+                    ->collapsed(false),
+                NavigationGroup::make()
+                    ->label(fn(): string => __('admin.nav.specialists_team'))
+                    ->collapsed(false),
+
+
+                NavigationGroup::make()
+                    ->label(fn(): string => __('admin.nav.customers'))
                     ->collapsed(false),
 
                 NavigationGroup::make()
-                    ->label(fn (): string => __('admin.nav.customers'))
-                    ->collapsed(false),
-
-                NavigationGroup::make()
-                    ->label(fn (): string => __('admin.nav.loyalty_program'))
+                    ->label(fn(): string => __('admin.nav.loyalty_program'))
                     ->collapsed(false),
 
                 // NavigationGroup::make()
