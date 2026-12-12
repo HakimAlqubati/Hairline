@@ -196,3 +196,25 @@ describe('Specialist Availability & Conflict Prevention', function () {
         expect($isBusy('16:30:00', '18:00:00'))->toBeFalse();
     });
 });
+
+describe('Hero Slide Image Resolution', function () {
+    test('salon identity resolves uploaded hero slide paths to storage urls while preserving static paths', function () {
+        $uploadedSlide = HeroSlide::create([
+            'title' => ['ar' => 'شريحة مرفوعة', 'en' => 'Uploaded Slide'],
+            'subtitle' => ['ar' => 'وصف', 'en' => 'Subtitle'],
+            'image_path' => 'hero/test-uploaded-banner.jpg',
+            'sort_order' => 99,
+            'is_active' => true,
+        ]);
+
+        Cache::forget(HairlineCacheService::KEY_SALON_IDENTITY);
+        $identity = app(SalonInfoDataService::class)->getSalonIdentity();
+
+        $imgs = collect($identity['hero_slides'])->pluck('img');
+
+        expect($imgs)->toContain('/storage/hero/test-uploaded-banner.jpg');
+        expect($imgs)->toContain('/images/salon/reception-desk.jpg');
+
+        $uploadedSlide->delete();
+    });
+});
