@@ -1,4 +1,4 @@
-import { state, salonIdentity, workingHours, location } from './state.js';
+import { state, salonIdentity, workingHours, location, hydratePageData } from './state.js';
 import { showBottomSheet, closeBottomSheet } from './ui-modals.js';
 import { renderCustomerProfile, renderMyBookings } from './profile.js';
 import {
@@ -6,12 +6,234 @@ import {
     toggleMobileBookingSummarySheet,
     closeBookingCloseConfirmModal
 } from './booking-wizard.js';
-import { syncServicesScrollspy } from './services-scrollspy.js';
+import { syncServicesScrollspy, initServicesScrollspy } from './services-scrollspy.js';
+import { initServicesSearch } from './search.js';
+import { startHeroSlider } from './hero-slider.js';
+
+const pjaxCache = new Map();
+let activeNavigationController = null;
 
 export function updateUrl(path) {
-    if (window.history && window.history.pushState) {
+    if (window.history && window.history.pushState && window.location.pathname !== path) {
         window.history.pushState(null, '', path);
     }
+}
+
+function resolveRouteForTab(tabName) {
+    const routes = window.__HAIRLINE_DATA__?.routes || {};
+    const map = {
+        home: routes.home || '/',
+        services: routes.services || '/services',
+        specialists: routes.specialists || '/specialists',
+        booking: routes.booking || '/booking',
+        about: routes.about || '/about',
+        account: routes.profile || '/profile',
+        contact: routes.contact || '/contact',
+        privacy: routes.privacy || '/privacy',
+    };
+    return map[tabName] || '/';
+}
+
+function ensureServicesStylesheetLoaded() {
+    const href = window.__HAIRLINE_DATA__?.servicesCssHref;
+    if (!href || document.getElementById('hairlineServicesCss')) return;
+    const link = document.createElement('link');
+    link.id = 'hairlineServicesCss';
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+}
+
+function ensureGoogleIdentityLoaded() {
+    if (document.querySelector('script[src*="accounts.google.com/gsi/client"]')) return;
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+}
+
+function syncHeadMetadata(parsedDoc) {
+    if (parsedDoc.title) {
+        document.title = parsedDoc.title;
+    }
+
+    const syncMeta = (selector, attr) => {
+        const next = parsedDoc.head.querySelector(selector);
+        const current = document.head.querySelector(selector);
+        if (next && current) {
+            current.setAttribute(attr, next.getAttribute(attr) || '');
+        } else if (next && !current) {
+            document.head.appendChild(next.cloneNode(true));
+        } else if (!next && current) {
+            current.remove();
+        }
+    };
+
+    syncMeta('meta[name="description"]', 'content');
+    syncMeta('meta[name="robots"]', 'content');
+    syncMeta('link[rel="canonical"]', 'href');
+    syncMeta('link[rel="alternate"][hreflang="ar-SA"]', 'href');
+    syncMeta('meta[property="og:title"]', 'content');
+    syncMeta('meta[property="og:description"]', 'content');
+    syncMeta('meta[property="og:url"]', 'content');
+    syncMeta('meta[property="og:image"]', 'content');
+    syncMeta('meta[name="twitter:title"]', 'content');
+    syncMeta('meta[name="twitter:description"]', 'content');
+
+    const nextLd = parsedDoc.head.querySelector('#hairlineJsonLd');
+    const currentLd = document.head.querySelector('#hairlineJsonLd');
+    if (nextLd && currentLd) {
+        currentLd.textContent = nextLd.textContent;
+    } else if (nextLd && !currentLd) {
+        document.head.appendChild(nextLd.cloneNode(true));
+    } else if (!nextLd && currentLd) {
+        currentLd.remove();
+    }
+}
+
+export function prefetchUrl(url) {
+    if (!url || pjaxCache.has(url)) return;
+    try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.origin !== window.location.origin) return;
+        const key = parsed.pathname + parsed.search;
+        if (pjaxCache.has(key)) return;
+        fetch(key, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+            credentials: 'same-origin',
+        })
+            .then(res => (res.ok ? res.text() : null))
+            .then(html => {
+                if (html) pjaxCache.set(key, html);
+            })
+            .catch(() => {});
+    } catch {
+        // ignore invalid URLs
+    }
+}
+
+function runViewInitializers(viewName) {
+    if (viewName === 'home') {
+        startHeroSlider();
+    } else if (viewName === 'services') {
+        initServicesSearch();
+        initServicesScrollspy();
+        requestAnimationFrame(() => syncServicesScrollspy());
+    } else if (viewName === 'account') {
+        renderCustomerProfile();
+        renderMyBookings();
+    } else if (viewName === 'booking') {
+        initServicesSearch();
+    }
+}
+
+export async function navigateToUrl(url, { push = true, onReady = null } = {}) {
+    const parsedUrl = new URL(url, window.location.origin);
+    if (parsedUrl.origin !== window.location.origin) {
+        window.location.href = url;
+        return;
+    }
+
+    const cacheKey = parsedUrl.pathname + parsedUrl.search;
+    const pageContent = document.getElementById('pageContent');
+    if (!pageContent) {
+        window.location.href = cacheKey;
+        return;
+    }
+
+    if (activeNavigationController) {
+        activeNavigationController.abort();
+    }
+    activeNavigationController = new AbortController();
+
+    try {
+        let html = pjaxCache.get(cacheKey);
+        if (!html) {
+            const response = await fetch(cacheKey, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' },
+                credentials: 'same-origin',
+                signal: activeNavigationController.signal,
+            });
+            if (!response.ok) {
+                window.location.href = cacheKey;
+                return;
+            }
+            html = await response.text();
+            pjaxCache.set(cacheKey, html);
+        }
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const nextMain = doc.getElementById('pageContent');
+        if (!nextMain) {
+            window.location.href = cacheKey;
+            return;
+        }
+
+        const nextView = nextMain.dataset.view || 'home';
+        if (nextView === 'services' || nextView === 'service_category') {
+            ensureServicesStylesheetLoaded();
+        }
+        if (nextView === 'booking' || nextView === 'account') {
+            ensureGoogleIdentityLoaded();
+        }
+
+        const payloadEl = nextMain.querySelector('#hairlinePagePayload');
+        if (payloadEl) {
+            try {
+                hydratePageData(JSON.parse(payloadEl.textContent || '{}'));
+            } catch {
+                // ignore malformed payload
+            }
+        }
+
+        pageContent.dataset.view = nextView;
+        pageContent.innerHTML = nextMain.innerHTML;
+        syncHeadMetadata(doc);
+
+        if (push && window.location.pathname + window.location.search !== cacheKey) {
+            window.history.pushState({ view: nextView }, '', cacheKey);
+        }
+
+        state.currentActiveTab = nextView;
+        syncNavigationUI(nextView);
+        runViewInitializers(nextView);
+
+        if (typeof onReady === 'function') {
+            onReady(nextView);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        window.location.href = cacheKey;
+    }
+}
+
+export function initPjaxNavigation() {
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-pjax="true"]');
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') return;
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+        e.preventDefault();
+        navigateToUrl(href, { push: true });
+    });
+
+    const handlePrefetch = (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || link.target === '_blank') return;
+        if (link.dataset.pjax === 'true' || link.id?.startsWith('nav-') || link.id?.startsWith('desktop-nav-')) {
+            prefetchUrl(href);
+        }
+    };
+
+    document.addEventListener('pointerenter', handlePrefetch, { capture: true, passive: true });
+    document.addEventListener('touchstart', handlePrefetch, { capture: true, passive: true });
 }
 
 let sidebarCloseTimer = null;
@@ -108,88 +330,10 @@ export function initSidebarListeners() {
     }, { passive: true });
 }
 
-export function switchTab(tabName) {
-    state.currentActiveTab = tabName;
-
-    const homeView = document.getElementById('mainHomeView');
-    const aboutView = document.getElementById('aboutTabView');
-    const accountView = document.getElementById('accountTabView');
-    const servicesView = document.getElementById('servicesTabView');
-    const specialistsView = document.getElementById('specialistsTabView');
-    const bookingView = document.getElementById('bookingTabView');
-    const contactView = document.getElementById('contactTabView');
-    const privacyView = document.getElementById('privacyTabView');
-    const desktopFabContainer = document.getElementById('desktopFloatingBookingContainer');
-
-    if (homeView) homeView.classList.add('hidden');
-    if (aboutView) aboutView.classList.add('hidden');
-    if (accountView) accountView.classList.add('hidden');
-    if (servicesView) servicesView.classList.add('hidden');
-    if (specialistsView) specialistsView.classList.add('hidden');
-    if (bookingView) bookingView.classList.add('hidden');
-    if (contactView) contactView.classList.add('hidden');
-    if (privacyView) privacyView.classList.add('hidden');
-
-    if (tabName === 'home') {
-        if (homeView) homeView.classList.remove('hidden');
-        updateUrl('/');
-    }
-    if (tabName === 'services') {
-        if (servicesView) servicesView.classList.remove('hidden');
-        updateUrl('/services');
-        requestAnimationFrame(() => syncServicesScrollspy());
-    }
-    if (tabName === 'specialists') {
-        if (specialistsView) {
-            specialistsView.classList.remove('hidden');
-            specialistsView.classList.remove('animate-step');
-            void specialistsView.offsetWidth;
-            specialistsView.classList.add('animate-step');
-        }
-        updateUrl('/specialists');
-    }
-    if (tabName === 'booking') {
-        if (bookingView) {
-            bookingView.classList.remove('hidden');
-            bookingView.classList.remove('animate-booking-page');
-            void bookingView.offsetWidth;
-            bookingView.classList.add('animate-booking-page');
-        }
-        updateUrl('/booking');
-    }
-    if (tabName === 'about') {
-        if (aboutView) aboutView.classList.remove('hidden');
-        updateUrl('/about');
-    }
-    if (tabName === 'account') {
-        renderCustomerProfile();
-        renderMyBookings();
-        if (accountView) accountView.classList.remove('hidden');
-        updateUrl('/profile');
-    }
-    if (tabName === 'contact') {
-        if (contactView) {
-            contactView.classList.remove('hidden');
-            contactView.classList.remove('animate-step');
-            void contactView.offsetWidth;
-            contactView.classList.add('animate-step');
-        }
-        updateUrl('/contact');
-    }
-    if (tabName === 'privacy') {
-        if (privacyView) {
-            privacyView.classList.remove('hidden');
-            privacyView.classList.remove('animate-step');
-            void privacyView.offsetWidth;
-            privacyView.classList.add('animate-step');
-        }
-        updateUrl('/privacy');
-    }
-
-    const nextTitle = window.__HAIRLINE_DATA__?.seoTitles?.[tabName];
-    if (nextTitle) {
-        document.title = nextTitle;
-    }
+export function syncNavigationUI(tabName) {
+    const activeNavKey = tabName === 'service_category'
+        ? 'services'
+        : (tabName === 'specialist_detail' ? 'specialists' : tabName);
 
     syncDesktopFab();
     document.body.classList.toggle('booking-immersive-mode', tabName === 'booking');
@@ -211,7 +355,7 @@ export function switchTab(tabName) {
         const btn = document.getElementById(`nav-${id}`);
         if (!btn) return;
         const dot = btn.querySelector('.nav-dot');
-        if (id === tabName) {
+        if (id === activeNavKey) {
             btn.classList.remove('text-gray-400', 'font-medium');
             btn.classList.add('text-sage-dark', 'font-bold');
             if (dot) dot.classList.replace('bg-transparent', 'bg-gold');
@@ -228,7 +372,7 @@ export function switchTab(tabName) {
         const dBtn = document.getElementById(`desktop-nav-${id}`);
         if (!dBtn) return;
         const dIndicator = dBtn.querySelector('.desktop-nav-indicator');
-        if (id === tabName) {
+        if (id === activeNavKey) {
             dBtn.classList.add('text-white', 'font-black');
             dBtn.classList.remove('text-white/75', 'font-medium');
             if (dIndicator) {
@@ -244,8 +388,30 @@ export function switchTab(tabName) {
             }
         }
     });
+}
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+export function switchTab(tabName, options = {}) {
+    const pageContent = document.getElementById('pageContent');
+    const currentView = pageContent?.dataset.view || state.currentActiveTab;
+
+    if (currentView !== tabName) {
+        const targetUrl = resolveRouteForTab(tabName);
+        navigateToUrl(targetUrl, {
+            push: options.push !== false,
+            onReady: options.onReady || null,
+        });
+        return;
+    }
+
+    state.currentActiveTab = tabName;
+    syncNavigationUI(tabName);
+    runViewInitializers(tabName);
+    if (options.push === true) {
+        updateUrl(resolveRouteForTab(tabName));
+    }
+    if (typeof options.onReady === 'function') {
+        options.onReady(tabName);
+    }
 }
 
 export function syncDesktopFab() {

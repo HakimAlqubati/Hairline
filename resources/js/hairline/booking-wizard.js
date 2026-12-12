@@ -2,6 +2,12 @@ import { state, bookableCategories, bookingDates, specialistsData, routes } from
 import { openPhoneVerificationModal } from './auth.js';
 
 export function openBookingFlow() {
+    if (!document.getElementById('bookingTabView') && typeof window.switchTab === 'function') {
+        window.switchTab('booking', {
+            onReady: () => openBookingFlow(),
+        });
+        return;
+    }
     if (state.availabilityAbortController) {
         state.availabilityAbortController.abort();
     }

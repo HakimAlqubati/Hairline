@@ -159,9 +159,9 @@
                         <!-- Salon Title & Subtitle (Arabic + English & Subtitle) -->
                         <div class="flex flex-col min-w-0 justify-center">
                             <div class="flex items-center gap-1.5">
-                                <h1 class="text-base sm:text-lg md:text-xl font-black text-white tracking-tight truncate drop-shadow-sm leading-tight">
+                                <span class="text-base sm:text-lg md:text-xl font-black text-white tracking-tight truncate drop-shadow-sm leading-tight">
                                     {{ $salonIdentity['name_ar'] ?? 'هيرلاين' }}
-                                </h1>
+                                </span>
                                 <span class="text-white/60 font-light text-sm sm:text-base leading-tight">|</span>
                                 <span class="text-xs sm:text-sm md:text-base font-bold tracking-wider text-white/95 font-serif drop-shadow-sm leading-tight">
                                     {{ $salonIdentity['name_en'] ?? 'HAIRLINE' }}

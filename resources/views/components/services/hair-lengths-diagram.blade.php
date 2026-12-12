@@ -10,7 +10,7 @@
                 class="w-full h-auto max-h-[680px] object-contain mx-auto mix-blend-multiply select-none"
                 width="572"
                 height="595"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
             />
         </picture>

@@ -13,7 +13,10 @@ import {
     openSidebarSection,
     updateBookingBadge,
     toggleDesktopBooking,
-    syncDesktopFab
+    syncDesktopFab,
+    navigateToUrl,
+    initPjaxNavigation,
+    syncNavigationUI
 } from './hairline/navigation.js';
 import {
     getSpecialistServiceCategories,
@@ -325,6 +328,7 @@ Object.assign(window, {
  * Application Lifecycle Bootstrapping
  */
 function initHairlineApp() {
+    initPjaxNavigation();
     startHeroSlider();
     renderCustomerProfile();
     updateBookingBadge();
@@ -341,32 +345,23 @@ function initHairlineApp() {
     });
     syncFullscreenUI();
 
-    // Initial View Routing
+    // Sync initial UI state WITHOUT calling history.pushState (preserves utm_* / gclid params)
     const initial = state.currentActiveTab || 'home';
+    syncNavigationUI(initial);
     if (initial === 'booking') {
         openBookingFlow();
-    } else {
-        switchTab(initial);
     }
 
-    // Safety fallback: ensure home entrance animations trigger even if preloader is skipped
-    setTimeout(() => {
-        if (!document.body.classList.contains('site-entered')) {
-            document.body.classList.add('site-entered');
-        }
-    }, 700);
-
-    // Support browser back/forward buttons
+    // Support browser back/forward buttons seamlessly across all SSR routes
     window.addEventListener('popstate', () => {
-        const path = window.location.pathname.replace(/^\/+/, '');
-        if (path === 'services') switchTab('services');
-        else if (path === 'specialists') switchTab('specialists');
-        else if (path === 'about') switchTab('about');
-        else if (path === 'profile' || path === 'my-bookings' || path === 'bookings') switchTab('account');
-        else if (path === 'booking') openBookingFlow();
-        else if (path === 'contact') switchTab('contact');
-        else if (path === 'privacy') switchTab('privacy');
-        else switchTab('home');
+        navigateToUrl(window.location.href, {
+            push: false,
+            onReady: (nextView) => {
+                if (nextView === 'booking') {
+                    openBookingFlow();
+                }
+            }
+        });
     });
 }
 

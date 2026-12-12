@@ -9,6 +9,9 @@
         <img id="heroSlideImg" 
              src="{{ asset($heroSlides[0]['img'] ?? 'images/salon/reception-desk.jpg') }}" 
              alt="صالون هيرلاين للتجميل - صالون تجميل نسائي بالرياض حي المصيف"
+             width="1200"
+             height="630"
+             fetchpriority="high"
              onerror="this.src='{{ $heroSlides[0]['fallback'] ?? 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80' }}'"
              class="w-full h-full object-cover object-center transition-all duration-700 transform scale-100">
 
@@ -25,9 +28,9 @@
                         HAIRLINE BEAUTY SALON
                     </div>
                     <!-- Large Prominent White Title: أناقتكِ تتجدد -->
-                    <h2 id="heroSlideTitle" class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight drop-shadow-sm">
+                    <h1 id="heroSlideTitle" class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight drop-shadow-sm">
                         {{ $heroSlides[0]['title'] ?? 'أناقتكِ تتجدد' }}
-                    </h2>
+                    </h1>
                     <p id="heroSlideSubtitle" class="text-xs sm:text-sm md:text-base text-gray-200 font-medium max-w-[260px] sm:max-w-md md:max-w-xl leading-relaxed">
                         {{ $heroSlides[0]['subtitle'] ?? 'أحدث تقنيات المعالجات الحارة والعناية الفائقة بالشعر على أيدي نخبة من الأخصائيات' }}
                     </p>

@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # Force HTTPS and non-www canonical domain on production host
+    RewriteCond %{HTTP_HOST} ^www\.hairline\.sa$ [NC,OR]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?hairline\.sa$ [NC]
+    RewriteRule ^ https://hairline.sa%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

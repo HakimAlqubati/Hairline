@@ -1,12 +1,34 @@
 @props([
     'menuPages' => app(\App\Services\FrontData\CatalogMenuDataService::class)->getMenuPages(),
     'scrollspySections' => null,
+    'serviceCategories' => [],
     'isActive' => false,
 ])
 
 @php
     $catalogMenuService = app(\App\Services\FrontData\CatalogMenuDataService::class);
     $scrollspySections = $scrollspySections ?? $catalogMenuService->getScrollspySections($menuPages);
+    $categorySlugByTitle = [];
+    foreach ($serviceCategories as $cat) {
+        if (!empty($cat['name']) && !empty($cat['slug'])) {
+            $categorySlugByTitle[trim((string) $cat['name'])] = (string) $cat['slug'];
+        }
+    }
+    $resolveCategorySlug = static function (?string $titleAr) use ($categorySlugByTitle): ?string {
+        $normalized = trim((string) $titleAr);
+        if ($normalized === '') {
+            return null;
+        }
+        if (isset($categorySlugByTitle[$normalized])) {
+            return $categorySlugByTitle[$normalized];
+        }
+        foreach ($categorySlugByTitle as $catName => $catSlug) {
+            if (str_contains($normalized, $catName) || str_contains($catName, $normalized)) {
+                return $catSlug;
+            }
+        }
+        return null;
+    };
 @endphp
 
 <!-- Reusable SVG Definition for HAIRLINE Emblem -->
@@ -30,6 +52,7 @@
 </svg>
 
 <section id="servicesTabView" class="{{ $isActive ? '' : 'hidden' }} flex-1 w-full animate-step selection:bg-[#b7a077]/30 selection:text-[#4a4336]">
+    <h1 class="sr-only">خدمات وأسعار صالون هيرلاين للتجميل بالرياض</h1>
 
     <!-- Unified Sticky Search & Scrollspy Category Navigation -->
     <div id="servicesStickyBar"
@@ -46,7 +69,7 @@
     </div>
 
     <!-- Main Pages Container -->
-    <main id="pagesContainer" class="py-4 px-1.5 sm:px-3 max-w-7xl mx-auto">
+    <div id="pagesContainer" class="py-4 px-1.5 sm:px-3 max-w-7xl mx-auto">
 
         <!-- Empty State When No Services Match Search -->
         <div id="servicesSearchEmptyState" class="hidden max-w-lg mx-auto my-8 bg-white rounded-3xl p-8 text-center border border-[#d5c7ad] shadow-sm space-y-3">
@@ -89,8 +112,15 @@
                             <div id="service-section-{{ $pageNumber }}-{{ $idx }}"
                                  data-scrollspy-section="service-section-{{ $pageNumber }}-{{ $idx }}"
                                  class="service-section-block">
+                                @php($secCategorySlug = $resolveCategorySlug($sec['title_ar'] ?? null))
                                 <div class="section-main-title {{ $sec['title_classes'] ?? '' }}">
-                                    <h2 class="ar-title">{{ $sec['title_ar'] ?? '' }}</h2>
+                                    <h2 class="ar-title">
+                                        @if($secCategorySlug)
+                                            <a href="{{ route('services.category', $secCategorySlug) }}" data-pjax="true" class="hover:opacity-80 transition-opacity">{{ $sec['title_ar'] ?? '' }}</a>
+                                        @else
+                                            {{ $sec['title_ar'] ?? '' }}
+                                        @endif
+                                    </h2>
                                     <p class="en-title">{{ $sec['title_en'] ?? '' }}</p>
                                 </div>
 
@@ -109,8 +139,15 @@
 
                         <x-services.hair-lengths-diagram />
                     @else
+                        @php($pageCategorySlug = $resolveCategorySlug($page['title_ar'] ?? null))
                         <div class="section-main-title {{ $page['title_class'] ?? (!empty($page['blocks']) ? 'mb-10' : '') }}">
-                            <h2 class="ar-title">{{ $page['title_ar'] ?? '' }}</h2>
+                            <h2 class="ar-title">
+                                @if($pageCategorySlug)
+                                    <a href="{{ route('services.category', $pageCategorySlug) }}" data-pjax="true" class="hover:opacity-80 transition-opacity">{{ $page['title_ar'] ?? '' }}</a>
+                                @else
+                                    {{ $page['title_ar'] ?? '' }}
+                                @endif
+                            </h2>
                             <p class="en-title">{{ $page['title_en'] ?? '' }}</p>
                         </div>
 
@@ -187,6 +224,6 @@
             </article>
         @endforeach
 
-    </main>
+    </div>
 
 </section>

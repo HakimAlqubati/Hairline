@@ -107,6 +107,7 @@
 <section id="specialistsTabView"
          aria-label="صفحة الأخصائيات المعتمدات"
          class="{{ $isActive ? '' : 'hidden' }} flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 pb-16 space-y-6 md:space-y-8 animate-step">
+    <h1 class="sr-only">فريق أخصائيات صالون هيرلاين للتجميل بالرياض</h1>
 
     <!-- Responsive Specialists Showcase Grid -->
     <div id="specialistsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
@@ -117,15 +118,13 @@
                 $nameEn = $nameParts[1] ?? '';
             @endphp
 
-            <article id="specialist-card-{{ $index }}"
-                     data-specialist-index="{{ $index }}"
-                     data-specialist-id="{{ $sp['id'] }}"
-                     onclick="openSpecialistModal({{ $index }})"
-                     role="button"
-                     tabindex="0"
-                     aria-label="عرض تفاصيل وصورة الأخصائية {{ $sp['name'] }}"
-                     onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openSpecialistModal({{ $index }}); }"
-                     class="specialist-card group relative rounded-[28px] bg-white border border-primary-soft/75 hover:border-primary shadow-card overflow-hidden flex flex-col cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-primary">
+            <a id="specialist-card-{{ $index }}"
+               href="{{ route('specialists.show', $sp['id']) }}"
+               data-pjax="true"
+               data-specialist-index="{{ $index }}"
+               data-specialist-id="{{ $sp['id'] }}"
+               aria-label="عرض تفاصيل وصورة الأخصائية {{ $sp['name'] }}"
+               class="specialist-card group relative rounded-[28px] bg-white border border-primary-soft/75 hover:border-primary shadow-card overflow-hidden flex flex-col cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-primary">
 
                 <!-- Top Portrait Showcase Area (Large Image with Hover Scale Animation) -->
                 <div class="relative w-full h-[310px] sm:h-[320px] lg:h-[295px] xl:h-[330px] bg-gradient-to-b from-[#FAF8F5] via-[#F6EFE2]/75 to-[#E6D5B8]/50 pt-5 px-4 flex items-end justify-center overflow-hidden">
@@ -146,6 +145,10 @@
                         <img id="specialist-card-img-{{ $index }}"
                              src="{{ $sp['avatar'] }}"
                              alt="{{ $sp['name'] }}"
+                             width="320"
+                             height="320"
+                             loading="lazy"
+                             decoding="async"
                              onerror="this.style.display='none'; var initEl = document.getElementById('specialist-card-initials-{{ $index }}'); if(initEl) initEl.classList.remove('hidden');"
                              class="specialist-portrait-img relative z-10 w-full h-full object-contain object-bottom" />
                         <div id="specialist-card-initials-{{ $index }}" class="hidden relative z-10 my-auto pb-4 flex flex-col items-center justify-center">
@@ -200,7 +203,7 @@
 
                 
                 </div>
-            </article>
+            </a>
         @empty
             <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-primary-soft/50">
                 <p class="text-sm text-gray-500 font-bold">لا توجد بيانات أخصائيات متاحة حالياً.</p>
@@ -280,8 +283,10 @@
 
                 <!-- Enlarged High-Resolution Specialist Image -->
                 <img id="specialistModalImg"
-                     src=""
+                     src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                      alt=""
+                     width="460"
+                     height="460"
                      class="relative z-10 w-full h-full max-h-[285px] sm:max-h-[330px] md:max-h-[430px] object-contain object-bottom drop-shadow-xl" />
 
                 <!-- Modal Initials Avatar (when specialist has no photo) -->

@@ -64,6 +64,38 @@ export const state = {
 
 export const specialistsListArray = Object.values(specialistsData);
 
+/**
+ * Hydrates shared exported arrays/objects in-place after a seamless PJAX page swap.
+ */
+export function hydratePageData(payload) {
+    if (!payload || typeof payload !== 'object') return;
+
+    if (Array.isArray(payload.walkInServices) && payload.walkInServices.length > 0) {
+        if (Array.isArray(walkInServicesData)) {
+            walkInServicesData.splice(0, walkInServicesData.length, ...payload.walkInServices);
+        }
+    }
+
+    if (payload.specialists && typeof payload.specialists === 'object' && Object.keys(payload.specialists).length > 0) {
+        Object.keys(specialistsData).forEach(k => delete specialistsData[k]);
+        Object.assign(specialistsData, payload.specialists);
+        specialistsListArray.splice(0, specialistsListArray.length, ...Object.values(specialistsData));
+    }
+
+    if (Array.isArray(payload.bookableCategories) && payload.bookableCategories.length > 0) {
+        bookableCategories.splice(0, bookableCategories.length, ...payload.bookableCategories);
+    }
+
+    if (Array.isArray(payload.bookingDates) && payload.bookingDates.length > 0) {
+        bookingDates.splice(0, bookingDates.length, ...payload.bookingDates);
+        const nextDefaultDate = bookingDates[1] || bookingDates[0];
+        if (nextDefaultDate && !state.bookingState.selectedDateIso) {
+            state.bookingState.selectedDate = nextDefaultDate.display_label;
+            state.bookingState.selectedDateIso = nextDefaultDate.date_iso;
+        }
+    }
+}
+
 export const unifiedSearchConfig = {
     services: {
         inputId: 'serviceSearch',

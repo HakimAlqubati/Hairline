@@ -11,7 +11,7 @@
             <i class="fa-solid fa-shield-halved text-[11px]"></i>
             <span>السرية والأمان</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-sage-dark tracking-tight">سياسة الخصوصية وسرية البيانات</h2>
+        <h1 class="text-2xl sm:text-3xl font-black text-sage-dark tracking-tight">سياسة الخصوصية وسرية البيانات</h1>
         <p class="text-xs sm:text-sm text-gray-500 font-medium">التزامنا الصارم بخصوصية جلساتكِ وأمان وسرية بياناتكِ المسجلة لدينا</p>
     </div>
 

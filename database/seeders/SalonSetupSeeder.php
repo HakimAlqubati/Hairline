@@ -31,7 +31,7 @@ class SalonSetupSeeder extends Seeder
             'tiktok_handle' => '@Hairline.TikTok',
             'snapchat_url' => 'https://www.snapchat.com/add/Hairline.5',
             'snapchat_handle' => '@Hairline.5',
-            'contact_email' => 'info@hairlinesalon.sa',
+            'contact_email' => 'info@hairline.sa',
             'latitude' => '24.7677',
             'longitude' => '46.6896',
             'google_maps_url' => 'https://www.google.com/maps?q=%D9%87%D9%8A%D8%B1%D9%84%D8%A7%D9%8A%D9%86,+Ext.5%D8%8C+%D8%B2%D9%87%D9%8A%D8%B1+%D8%A8%D9%86+%D8%A7%D8%A8%D9%8A+%D8%B3%D9%84%D9%85%D9%89%D8%8C+%D8%A7%D9%84%D9%85%D8%B5%D9%8A%D9%81%D8%8C+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6+12468&ftid=0x3e2efda2254ccfcb:0x9b01f2c00151ffe1&entry=gps',

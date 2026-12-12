@@ -43,7 +43,7 @@ class SalonInfoDataService
             $slidesArray = [];
             foreach ($slides as $slide) {
                 $slidesArray[] = [
-                    'img' => $slide->image_path,
+                    'img' => $this->resolveHeroImagePath($slide->image_path),
                     'fallback' => $slide->fallback_url ?: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80',
                     'title' => $slide->getTranslation('title', 'ar'),
                     'subtitle' => $slide->getTranslation('subtitle', 'ar') ?: '',
@@ -258,7 +258,7 @@ class SalonInfoDataService
             $wa = Setting::getSetting('whatsapp_number', '966548857705');
             $phone = Setting::getSetting('contact_phone', '0548857705');
             $phone2 = Setting::getSetting('contact_phone_2');
-            $email = Setting::getSetting('contact_email', 'info@hairlinesalon.sa');
+            $email = Setting::getSetting('contact_email', 'info@hairline.sa');
 
             $igUrl = Setting::getSetting('instagram_url', 'https://www.instagram.com/Hairline.5');
             $igHandle = Setting::getSetting('instagram_handle', '@Hairline.5');
@@ -332,5 +332,22 @@ class SalonInfoDataService
         $closeMinutes = 22 * 60;      // 22:00 (10:00 PM)
 
         return $currentMinutes >= $openMinutes && $currentMinutes <= $closeMinutes;
+    }
+
+    private function resolveHeroImagePath(?string $path): string
+    {
+        if (blank($path)) {
+            return '/images/salon/reception-desk.jpg';
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+            return $path;
+        }
+
+        if (str_starts_with($path, 'images/')) {
+            return '/'.$path;
+        }
+
+        return '/storage/'.ltrim($path, '/');
     }
 }

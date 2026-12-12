@@ -87,8 +87,8 @@ class SpecialistsDataService
 
                 if ($hasCustomAvatar && ! str_starts_with($avatar, 'http') && ! str_starts_with($avatar, 'data:')) {
                     $avatar = (str_starts_with($avatar, 'images/') || str_starts_with($avatar, '/images/'))
-                        ? asset(ltrim($avatar, '/'))
-                        : asset('storage/'.ltrim($avatar, '/'));
+                        ? '/'.ltrim($avatar, '/')
+                        : '/storage/'.ltrim($avatar, '/');
                 }
 
                 $initials = '';

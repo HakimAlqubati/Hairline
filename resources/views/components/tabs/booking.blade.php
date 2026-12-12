@@ -5,6 +5,7 @@
 
 <section id="bookingTabView"
     class="{{ $isActive ? '' : 'hidden' }} flex-1 w-full max-w-4xl md:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 md:pt-6 pb-28 md:pb-2 space-y-5 md:space-y-6 animate-booking-page">
+    <h1 class="sr-only">حجز موعد في صالون هيرلاين للتجميل بالرياض</h1>
 
     <!-- Mobile Immersive Top Bar (Hidden on Desktop) -->
     <div id="mobileBookingTopBar"

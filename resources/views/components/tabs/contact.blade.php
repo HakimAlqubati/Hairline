@@ -39,9 +39,9 @@
                 </span>
                 <div class="min-w-0">
                     <span class="text-[11px] font-bold text-gray-400 block leading-tight">موقع الصالون</span>
-                    <h3 class="text-xs sm:text-sm font-extrabold text-sage-dark truncate leading-tight" title="{{ $address }}">
+                    <h1 class="text-xs sm:text-sm font-extrabold text-sage-dark truncate leading-tight" title="{{ $address }}">
                         {{ $address }}
-                    </h3>
+                    </h1>
                 </div>
             </div>
 

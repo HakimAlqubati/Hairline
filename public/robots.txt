@@ -1,4 +1,11 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /up
+Disallow: /profile
+Disallow: /bookings
+Disallow: /my-bookings
+Disallow: /booking/availability
+Disallow: /services/suggestions
+Disallow: /auth/google
 
 Sitemap: https://hairline.sa/sitemap.xml

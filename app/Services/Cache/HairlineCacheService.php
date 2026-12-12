@@ -38,6 +38,8 @@ class HairlineCacheService
 
     public const KEY_DISTRICTS = 'hairline:home_service:districts';
 
+    public const KEY_SITEMAP_XML = 'hairline:seo:sitemap_xml';
+
     /**
      * Clear all cached hairline front data.
      */
@@ -61,6 +63,7 @@ class HairlineCacheService
         Cache::forget(self::KEY_WORKING_HOURS);
         Cache::forget(self::KEY_SALON_LOCATION);
         Cache::forget(self::KEY_CONTACT_LINKS);
+        Cache::forget(self::KEY_SITEMAP_XML);
     }
 
     /**
@@ -72,6 +75,7 @@ class HairlineCacheService
         Cache::forget(self::KEY_WALKIN_SERVICES);
         Cache::forget(self::KEY_BOOKABLE_CATEGORIES);
         Cache::forget(self::KEY_ALL_CATEGORIES);
+        Cache::forget(self::KEY_SITEMAP_XML);
     }
 
     /**
@@ -83,6 +87,7 @@ class HairlineCacheService
         Cache::forget(self::KEY_SPECIALISTS_COUNT);
         Cache::forget(self::KEY_SALON_IDENTITY);
         Cache::forget(self::KEY_BOOKABLE_CATEGORIES);
+        Cache::forget(self::KEY_SITEMAP_XML);
     }
 
     /**

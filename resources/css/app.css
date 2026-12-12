@@ -409,28 +409,19 @@ body.simulated-fullscreen #appContainer {
     }
 }
 
-/* Pre-hidden while loader is active, waiting for entrance sequence */
-body.has-loader:not(.site-entered) .home-card-enter-right,
-body.has-loader:not(.site-entered) .home-card-enter-left,
-body.has-loader:not(.site-entered) .home-slider-enter-bottom {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Fluid Entrance Animation Triggered on Site Open */
+/* Fluid Entrance Animation Triggered on Site Open (LCP-safe: never hides hero with opacity: 0) */
 .site-entered .home-card-enter-right {
-    animation: homeCardSlideRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
-    will-change: transform, opacity;
+    animation: homeCardSlideRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform;
 }
 
 .site-entered .home-card-enter-left {
-    animation: homeCardSlideLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
-    will-change: transform, opacity;
+    animation: homeCardSlideLeft 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform;
 }
 
 .site-entered .home-slider-enter-bottom {
-    animation: homeSliderSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
-    will-change: transform, opacity;
+    opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

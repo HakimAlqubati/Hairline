@@ -71,10 +71,11 @@
                     <div class="relative mb-2.5">
                         <div class="w-16 h-16 rounded-full overflow-hidden bg-gradient-to-b from-primary-light to-surface border-2 border-primary/40 flex items-center justify-center text-primary-dark shadow-sm">
                             <img id="loggedInCustomerAvatarDisplay"
-                                 src=""
+                                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                                  alt="صورة الحساب"
-                                 class="w-full h-full object-cover hidden"
-                                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent(document.getElementById('loggedInCustomerNameDisplay')?.textContent || 'HL') + '&background=211C18&color=C5A373&bold=true';" />
+                                 width="64"
+                                 height="64"
+                                 class="w-full h-full object-cover hidden" />
                             <div id="loggedInCustomerAvatarFallback" class="w-full h-full flex items-center justify-center">
                                 <i class="fa-solid fa-user-check text-2xl"></i>
                             </div>
