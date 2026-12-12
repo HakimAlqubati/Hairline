@@ -21,7 +21,8 @@ class HeroSlideTable
         return $table
             ->columns([
                 ImageColumn::make('image_path')
-                    ->label(__('admin.fields.image')),
+                    ->label(__('admin.fields.image'))
+                    ->disk('public'),
 
                 TextColumn::make('title')
                     ->label(__('admin.fields.title'))

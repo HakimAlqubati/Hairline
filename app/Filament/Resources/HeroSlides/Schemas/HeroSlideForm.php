@@ -46,6 +46,8 @@ class HeroSlideForm
                         FileUpload::make('image_path')
                             ->label(__('admin.fields.image'))
                             ->image()
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('hero')
                             ->required()
                             ->columnSpanFull(),
