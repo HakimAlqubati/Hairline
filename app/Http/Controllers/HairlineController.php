@@ -6,12 +6,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Customer;
-use App\Models\District;
 use App\Models\ServiceCategory;
 use App\Services\Booking\SpecialistAvailabilityService;
 use App\Services\FrontData\AboutUsDataService;
 use App\Services\FrontData\CatalogDataService;
 use App\Services\FrontData\CatalogMenuDataService;
+use App\Services\FrontData\HomeServiceDataService;
 use App\Services\FrontData\SalonInfoDataService;
 use App\Services\FrontData\SeoDataService;
 use App\Services\FrontData\SpecialistsDataService;
@@ -31,6 +31,7 @@ class HairlineController extends Controller
         private readonly AboutUsDataService $aboutUs,
         private readonly SpecialistAvailabilityService $availabilityService,
         private readonly SeoDataService $seoData,
+        private readonly HomeServiceDataService $homeService,
     ) {}
 
     public function show(string $initialView = 'home'): View
@@ -208,11 +209,9 @@ class HairlineController extends Controller
             ])
             ->all();
 
-        $districts = District::query()
-            ->where('is_active', true)
-            ->orderBy('sort_order')
-            ->get(['name'])
-            ->map(fn (District $d): string => (string) ($d->getTranslation('name', 'ar') ?? ''))
+        $districts = collect($this->homeService->getAllDistricts())
+            ->filter(static fn (array $d): bool => (bool) ($d['is_available'] ?? false))
+            ->pluck('name')
             ->filter()
             ->values()
             ->all();
