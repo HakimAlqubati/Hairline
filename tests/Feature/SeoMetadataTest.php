@@ -254,6 +254,14 @@ test('specialist detail page renders exact modal content, back button, and Perso
     $this->get('/specialists/unknown-specialist')->assertNotFound();
 });
 
+test('booking page includes mobile booking bottom summary bar and floating confirm container', function (): void {
+    $this->get('/booking')
+        ->assertOk()
+        ->assertSee('id="mobileBookingBottomBar"', false)
+        ->assertSee('id="mobileBookingSummarySheet"', false)
+        ->assertSee('id="floatingBookingConfirmContainer"', false);
+});
+
 test('dynamic sitemap.xml includes public pages, service categories, and specialists with valid XML', function (): void {
     ServiceCategory::query()->updateOrCreate(
         ['slug' => 'hair_care'],

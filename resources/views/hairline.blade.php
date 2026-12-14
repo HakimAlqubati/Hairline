@@ -7,6 +7,7 @@
         $workingHours ?? [],
     );
     $activeView = $initialView ?? 'home';
+    $googleAnalyticsId ??= app(\App\Services\FrontData\SalonInfoDataService::class)->getGoogleAnalyticsId();
     $servicesCssPath = public_path('css/services-menu.css');
     $servicesCssVersion = file_exists($servicesCssPath) ? (string) filemtime($servicesCssPath) : '1';
     $needsServicesCss = in_array($activeView, ['services', 'service_category'], true);
@@ -50,6 +51,17 @@
     @if(!empty($seo['schema']))
         <!-- Structured Data (Linked @graph JSON-LD) -->
         <script id="hairlineJsonLd" type="application/ld+json">{!! json_encode($seo['schema'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+    @endif
+
+    @if(!empty($googleAnalyticsId))
+        <!-- Google Analytics (GA4) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $googleAnalyticsId }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @js($googleAnalyticsId));
+        </script>
     @endif
 
     <!-- Favicon & Touch Icons -->
@@ -233,6 +245,30 @@
                 <i class="fa-brands fa-whatsapp text-2xl md:text-[28px] leading-none relative z-10"></i>
             </a>
         </div>
+
+        <!-- 11. FLOATING CONFIRM SERVICE BUTTON (Kept hidden in DOM for backwards compatibility) -->
+        <div id="floatingBookingConfirmContainer"
+             class="fixed bottom-24 md:bottom-8 right-4 sm:right-6 md:right-8 z-50 hidden opacity-0 translate-y-4 scale-95 pointer-events-none transition-all duration-300 ease-out">
+            <button type="button"
+                    id="floatingBookingConfirmBtn"
+                    onclick="handleFloatingBookingConfirm()"
+                    aria-label="تأكيد الحجز والانتقال للخطوة التالية"
+                    class="group flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-white shadow-fab border-2 border-white/85 hover:border-white active:scale-95 transition-all duration-300 cursor-pointer">
+                <span id="floatingBookingConfirmIconWrapper" class="w-8 h-8 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-primary-dark transition-colors">
+                    <i id="floatingBookingConfirmIcon" class="fa-solid fa-arrow-left text-xs"></i>
+                </span>
+                <div class="text-right pl-1">
+                    <span id="floatingBookingConfirmTitle" class="block text-xs sm:text-sm font-black tracking-wide leading-tight">
+                        التالي
+                    </span>
+                    <span id="floatingSelectedServiceText" class="hidden block text-[11px] font-bold text-white/90 truncate max-w-[190px] sm:max-w-[260px]">
+                    </span>
+                </div>
+            </button>
+        </div>
+
+        <!-- 12. MOBILE IMMERSIVE BOOKING BOTTOM BAR, EXPANDED SUMMARY SHEET & CLOSE CONFIRM MODAL -->
+        <x-booking-mobile-ui />
 
     </div>
 
