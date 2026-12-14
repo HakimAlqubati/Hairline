@@ -293,6 +293,26 @@ class SalonInfoDataService
     }
 
     /**
+     * Resolve the configured GA4 Measurement ID from admin settings or config.
+     */
+    public function getGoogleAnalyticsId(): ?string
+    {
+        $settingValue = Cache::rememberForever(HairlineCacheService::KEY_GOOGLE_ANALYTICS_ID, function (): string {
+            return trim((string) Setting::getSetting('google_analytics_id', ''));
+        });
+
+        $candidate = $settingValue !== ''
+            ? $settingValue
+            : trim((string) config('services.google.analytics_id', ''));
+
+        if ($candidate === '' || preg_match('/^G-[A-Z0-9]+$/i', $candidate) !== 1) {
+            return null;
+        }
+
+        return strtoupper($candidate);
+    }
+
+    /**
      * @return array<int, array{icon: string, title: string, description: string}>
      */
     public function getCompetitiveAdvantages(): array

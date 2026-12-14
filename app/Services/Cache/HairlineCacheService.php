@@ -24,6 +24,8 @@ class HairlineCacheService
 
     public const KEY_CONTACT_LINKS = 'hairline:salon:contact_links';
 
+    public const KEY_GOOGLE_ANALYTICS_ID = 'hairline:salon:google_analytics_id';
+
     public const KEY_CATALOG_MENU_PAGES = 'hairline:catalog:menu_pages';
 
     public const KEY_WALKIN_SERVICES = 'hairline:catalog:walkin_services';
@@ -63,6 +65,7 @@ class HairlineCacheService
         Cache::forget(self::KEY_WORKING_HOURS);
         Cache::forget(self::KEY_SALON_LOCATION);
         Cache::forget(self::KEY_CONTACT_LINKS);
+        Cache::forget(self::KEY_GOOGLE_ANALYTICS_ID);
         Cache::forget(self::KEY_SITEMAP_XML);
     }
 

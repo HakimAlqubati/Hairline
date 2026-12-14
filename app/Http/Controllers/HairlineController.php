@@ -222,6 +222,7 @@ class HairlineController extends Controller
         return [
             'initialView' => $initialView,
             'seo' => $this->seoData->buildMetadata($initialView, $identity, $location, $contactLinks, $workingHours, $seoContext),
+            'googleAnalyticsId' => $this->salonInfo->getGoogleAnalyticsId(),
             'salonIdentity' => $identity,
             'heroSlides' => $identity['hero_slides'],
             'stats' => $identity['stats'],

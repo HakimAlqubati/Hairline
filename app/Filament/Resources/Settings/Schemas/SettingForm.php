@@ -251,6 +251,15 @@ class SettingForm
                                         ->label(__('admin.settings.fields.meta_keywords'))
                                         ->columnSpanFull(),
 
+                                    TextInput::make('google_analytics_id')
+                                        ->label(__('admin.settings.fields.google_analytics_id'))
+                                        ->placeholder('G-XXXXXXXXXX')
+                                        ->helperText(__('admin.settings.fields.google_analytics_id_helper'))
+                                        ->nullable()
+                                        ->regex('/^G-[A-Z0-9]+$/i')
+                                        ->maxLength(32)
+                                        ->columnSpanFull(),
+
                                     TextInput::make('google_site_verification')
                                         ->label(__('admin.settings.fields.google_site_verification')),
 

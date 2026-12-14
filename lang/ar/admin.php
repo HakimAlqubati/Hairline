@@ -430,6 +430,8 @@ return [
             'meta_title' => 'عنوان الموقع (Meta Title)',
             'meta_description' => 'وصف الموقع (Meta Description)',
             'meta_keywords' => 'الكلمات المفتاحية (Meta Keywords)',
+            'google_analytics_id' => 'معرّف قياس Google Analytics (GA4)',
+            'google_analytics_id_helper' => 'مثال: G-XXXXXXXXXX (يُستخدم لتتبع الزوار والدول والأجهزة عبر Google Analytics 4)',
             'google_site_verification' => 'رمز التحقق من Google',
             'bing_site_verification' => 'رمز التحقق من Bing',
             'og_image' => 'صورة المشاركة الاجتماعية (OpenGraph Image)',

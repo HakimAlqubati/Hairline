@@ -430,6 +430,8 @@ return [
             'meta_title' => 'Meta Title',
             'meta_description' => 'Meta Description',
             'meta_keywords' => 'Meta Keywords',
+            'google_analytics_id' => 'Google Analytics Measurement ID (GA4)',
+            'google_analytics_id_helper' => 'Example: G-XXXXXXXXXX (used to track visitors, countries, and devices via Google Analytics 4)',
             'google_site_verification' => 'Google Site Verification Code',
             'bing_site_verification' => 'Bing Site Verification Code',
             'og_image' => 'OpenGraph Social Share Image',
