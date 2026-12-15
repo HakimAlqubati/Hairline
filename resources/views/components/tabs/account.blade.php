@@ -1,4 +1,8 @@
-<section id="accountTabView" class="hidden flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 space-y-4 animate-step">
+@props([
+    'isActive' => false,
+])
+
+<section id="accountTabView" class="{{ $isActive ? '' : 'hidden' }} flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 space-y-4 animate-step">
     <!-- Real Customer Profile Card (Populated dynamically via JS - No Fake Data) -->
     <div id="customerProfileCardContainer">
         <!-- Rendered by renderCustomerProfile() -->

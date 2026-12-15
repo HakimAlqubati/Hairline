@@ -113,6 +113,8 @@ test('account routes emit noindex nofollow robots meta and X-Robots-Tag header w
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
         ->assertSee('<title>حسابي وحجوزاتي | صالون هيرلاين</title>', false)
         ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
+        ->assertSee('<section id="accountTabView" class=" flex-1', false)
+        ->assertDontSee('<section id="accountTabView" class="hidden', false)
         ->assertDontSee('<link rel="canonical"', false)
         ->assertDontSee('application/ld+json', false);
 })->with(['/profile', '/my-bookings', '/bookings']);
